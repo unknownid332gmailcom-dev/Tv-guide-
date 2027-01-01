@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GlobalTV Guide — Complete World TV Brands, Quality, Features & BDT Pricing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================
+       CSS VARIABLES & THEMES
+    ========================= */
+    :root {
+      --bg: #070b14;
+      --bg-elevated: #0e1526;
+      --bg-card: #121b30;
+      --bg-card-hover: #182440;
+      --border: #202d4a;
+      --text: #f3f6fc;
+      --text-muted: #9aa7c0;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --accent-glow: rgba(56, 189, 248, 0.14);
+      --good: #10b981;
+      --good-bg: rgba(16, 185, 129, 0.14);
+      --mid: #f59e0b;
+      --mid-bg: rgba(245, 158, 11, 0.14);
+      --budget: #60a5fa;
+      --budget-bg: rgba(96, 165, 250, 0.14);
+      --bad: #ef4444;
+      --bad-bg: rgba(239, 68, 68, 0.14);
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      --radius: 14px;
+      --max-w: 1260px;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafd;
+      --border: #dde4f0;
+      --text: #0f172a;
+      --text-muted: #4b5a73;
+      --accent: #0284c7;
+      --accent-2: #4f46e5;
+      --accent-glow: rgba(2, 132, 199, 0.12);
+      --shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    /* =========================
+       RESET & BASE
+    ========================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.4rem;
+    }
+
+    .section {
+      padding: 4.5rem 0;
+    }
+
+    .section-alt {
+      background: var(--bg-elevated);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 2.8rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent);
+      background: var(--accent-glow);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      margin-bottom: 0.7rem;
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* =========================
+       HEADER & NAV
+    ========================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: inline-block;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      text-align: center;
+      position: relative;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.12), transparent 40%),
+        radial-gradient(circle at 80% 10%, rgba(129, 140, 248, 0.12), transparent 40%);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 5.2vw, 4rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -1.2px;
+      max-width: 920px;
+      margin: 0 auto 1.25rem;
+      background: linear-gradient(135deg, var(--text) 30%, var(--accent) 85%, var(--accent-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 2.2rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .btn {
+      padding: 0.8rem 1.55rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+    }
+
+    .stat-num {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================
+       GRID CARDS (IMPORTANCE / TECH)
+    ========================= */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.55rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-glow);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    /* =========================
+       FILTER & SEARCH BAR
+    ========================= */
+    .controls-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .pill.active, .pill:hover {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .search-sort {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .input, .select {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.52rem 0.85rem;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--accent);
+    }
+
+    /* =========================
+       BRAND CARDS
+    ========================= */
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .brand-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .brand-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+    }
+
+    .brand-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .brand-title {
+      font-size: 1.38rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .badge {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+
+    .badge-flagship { background: var(--good-bg); color: var(--good); }
+    .badge-midrange { background: var(--mid-bg); color: var(--mid); }
+    .badge-budget { background: var(--budget-bg); color: var(--budget); }
+    .badge-avoid { background: var(--bad-bg); color: var(--bad); }
+
+    .price-strip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .price-strip small {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .price-strip strong {
+      font-size: 1rem;
+      color: var(--accent);
+    }
+
+    .score-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.95rem;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--good));
+    }
+
+    .meta-list {
+      list-style: none;
+      font-size: 0.87rem;
+      margin-bottom: 1rem;
+    }
+
+    .meta-list li {
+      margin-bottom: 0.4rem;
+      color: var(--text-muted);
+    }
+
+    .meta-list li strong {
+      color: var(--text);
+    }
+
+    .brand-footer {
+      display: flex;
+      gap: 0.55rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-sm {
+      flex: 1;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      transition: all 0.2s;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-sm.saved {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* =========================
+       COMPARISON TOOL
+    ========================= */
+    .compare-selects {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 0.95rem 1.15rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--bg);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .sortable {
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .sortable:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================
+       CALCULATOR & QUIZ
+    ========================= */
+    .tool-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--text-muted);
+    }
+
+    .field input, .field select {
+      width: 100%;
+    }
+
+    .result-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      margin-top: 1rem;
+    }
+
+    /* =========================
+       FAQ ACCORDION
+    ========================= */
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      padding: 1.1rem 1.35rem;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.25s ease;
+      padding: 0 1.35rem;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 260px;
+      padding-bottom: 1.15rem;
+    }
+
+    /* =========================
+       MODAL
+    ========================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 1rem;
+      z-index: 500;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 640px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .close-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.35rem 0.7rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 3rem 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 640px) {
+      .brands-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================
+       HEADER
+  ========================= -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="logo"><span class="logo-dot"></span> Global<span>TV</span> Guide</a>
+      <nav>
+        <a href="#importance">Importance</a>
+        <a href="#brands">All Brands</a>
+        <a href="#compare">Compare</a>
+        <a href="#finder">TV Finder</a>
+        <a href="#tech">Features</a>
+        <a href="#price-table">Price Table</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="favoritesBtn">Saved (<span id="favCount">0</span>)</button>
+        <button class="icon-btn" id="themeToggle">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================
+       HERO
+  ========================= -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">World Television Directory &amp; Buying Guide</span>
+      <h1>Every Global TV Brand, Quality Rating, Feature &amp; Price in One Place</h1>
+      <p>
+        We explain the importance of television, evaluate whether world-famous and local TV brands are worth your money, break down modern display technologies, and show approximate pricing in Bangladeshi Taka (BDT).
+      </p>
+      <div class="hero-btns">
+        <a href="#brands" class="btn btn-primary">Explore 18 TV Brands</a>
+        <a href="#finder" class="btn btn-secondary">Find My Best TV</a>
+        <a href="#compare" class="btn btn-secondary">Compare Side-by-Side</a>
+      </div>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num">18</div>
+          <div class="stat-label">Global &amp; Local TV Brands</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">৳8k – ৳5L+</div>
+          <div class="stat-label">Estimated BDT Price Span</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">OLED to LED</div>
+          <div class="stat-label">Full Display Tech Guide</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">Live Tools</div>
+          <div class="stat-label">Compare, Quiz &amp; Size Calc</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       IMPORTANCE OF TV
+  ========================= -->
+  <section id="importance" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Why Television Matters</span>
+        <h2>The Importance of Television in Everyday Life</h2>
+        <p>
+          We explain why television remains one of the most valuable devices in homes worldwide—connecting families with knowledge, live events, and shared entertainment.
+        </p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">01</div>
+          <h3>Information &amp; Global News</h3>
+          <p>Television delivers verified breaking news, weather alerts, economic updates, and live broadcasts from around the world right into your living room.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">02</div>
+          <h3>Education &amp; Awareness</h3>
+          <p>Science channels, wildlife documentaries, history series, and public awareness programs transform complex topics into engaging visual learning for all ages.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">03</div>
+          <h3>Family Bonding</h3>
+          <p>Unlike isolated smartphone screens, a large TV brings families and friends together to watch movies, dramas, cricket, and football as a shared experience.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">04</div>
+          <h3>Smart Entertainment Hub</h3>
+          <p>Today’s smart TVs run streaming apps, voice assistants, screen mirroring, and high-refresh-rate gaming consoles in crisp 4K and HDR detail.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       ALL TV BRANDS DIRECTORY
+  ========================= -->
+  <section id="brands" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Complete Brand Directory</span>
+        <h2>World TV Brands: Good vs Bad, Specs &amp; Pricing</h2>
+        <p>
+          Filter by quality tier, search by brand or display technology, and sort by rating or starting price. Click <strong>Details</strong> on any brand to inspect full specs, pros, cons, and buying verdict.
+        </p>
+      </div>
+
+      <div class="controls-bar">
+        <div class="filter-group" id="filterGroup">
+          <button class="pill active" data-filter="all">All Brands</button>
+          <button class="pill" data-filter="flagship">Flagship (Best)</button>
+          <button class="pill" data-filter="midrange">Mid-Range (Value)</button>
+          <button class="pill" data-filter="budget">Budget</button>
+          <button class="pill" data-filter="avoid">Not Recommended</button>
+        </div>
+        <div class="search-sort">
+          <input type="text" id="brandSearch" class="input" placeholder="Search brand, origin, tech..." />
+          <select id="brandSort" class="select">
+            <option value="rating-desc">Sort: Highest Rating</option>
+            <option value="rating-asc">Sort: Lowest Rating</option>
+            <option value="price-asc">Sort: Lowest Price</option>
+            <option value="price-desc">Sort: Highest Price</option>
+            <option value="name-asc">Sort: A – Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="brands-grid" id="brandsGrid"></div>
+    </div>
+  </section>
+
+  <!-- =========================
+       SIDE-BY-SIDE COMPARISON
+  ========================= -->
+  <section id="compare" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Head-to-Head</span>
+        <h2>Compare Up to 3 TV Brands Side-by-Side</h2>
+        <p>Pick any three brands to directly compare picture quality, gaming capability, audio, smart OS, warranty, and BDT price range.</p>
+      </div>
+      <div class="compare-selects">
+        <div class="field">
+          <label for="cmp1">Brand 1</label>
+          <select id="cmp1" class="select"></select>
+        </div>
+        <div class="field">
+          <label for="cmp2">Brand 2</label>
+          <select id="cmp2" class="select"></select>
+        </div>
+        <div class="field">
+          <label for="cmp3">Brand 3</label>
+          <select id="cmp3" class="select"></select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="compareTable"></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       TV FINDER & SIZE CALCULATOR
+  ========================= -->
+  <section id="finder" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Interactive Tools</span>
+        <h2>Budget TV Finder &amp; Viewing Distance Calculator</h2>
+        <p>Use these tools to choose the best TV brand for your budget and the ideal screen size for your room.</p>
+      </div>
+      <div class="grid-2">
+        <!-- Finder -->
+        <div class="tool-box">
+          <h3 style="margin-bottom: 0.35rem;">Smart Budget TV Finder</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem;">Enter your maximum budget and main use to get instant brand recommendations.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="quizBudget">Your Budget (BDT)</label>
+              <select id="quizBudget" class="select">
+                <option value="20000">Under ৳20,000</option>
+                <option value="35000">৳20,000 – ৳35,000</option>
+                <option value="65000" selected>৳35,000 – ৳65,000</option>
+                <option value="120000">৳65,000 – ৳1,20,000</option>
+                <option value="500000">৳1,20,000+ (Premium)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="quizUse">Primary Use</label>
+              <select id="quizUse" class="select">
+                <option value="movies">Movies &amp; Netflix</option>
+                <option value="sports">Live Sports &amp; News</option>
+                <option value="gaming">PS5 / Xbox Gaming</option>
+                <option value="family">Everyday Family TV</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="runFinderBtn">Recommend Best Brands</button>
+          <div class="result-box" id="finderResult">
+            Select your budget and primary use, then click <strong>Recommend Best Brands</strong>.
+          </div>
+        </div>
+
+        <!-- Size Calculator -->
+        <div class="tool-box">
+          <h3 style="margin-bottom: 0.35rem;">TV Screen Size Calculator</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem;">Calculate the ideal TV diagonal size based on how far you sit from the screen.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="sitDist">Viewing Distance (Feet)</label>
+              <input type="number" id="sitDist" class="input" min="3" max="20" step="0.5" value="8" />
+            </div>
+            <div class="field">
+              <label for="sitRes">Resolution</label>
+              <select id="sitRes" class="select">
+                <option value="4k" selected>4K UHD (Recommended)</option>
+                <option value="fhd">Full HD (1080p)</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-primary" id="calcSizeBtn">Calculate Ideal Size</button>
+          <div class="result-box" id="sizeResult">
+            At <strong>8 ft</strong> with <strong>4K UHD</strong>, the sweet spot is around <strong>55" – 65"</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       TV FEATURES ENCYCLOPEDIA
+  ========================= -->
+  <section id="tech" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Features Explained</span>
+        <h2>Every Important TV Specification You Should Know</h2>
+        <p>Understand display panels, HDR formats, refresh rates, audio systems, and smart operating systems before spending your money.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>OLED &amp; QD-OLED</h3>
+          <p>Each pixel emits its own light, creating true blacks and infinite contrast. Ideal for dark-room movies and HDR gaming. Best on LG, Sony, Samsung, and Panasonic.</p>
+        </div>
+        <div class="card">
+          <h3>Mini-LED &amp; QLED</h3>
+          <p>Uses thousands of tiny LED backlights or quantum dots for very high brightness and vivid colors. Better than OLED in bright, sunny living rooms.</p>
+        </div>
+        <div class="card">
+          <h3>Standard LED / LCD</h3>
+          <p>The most affordable TV type. Great for everyday news, YouTube, and cable TV, though contrast and black levels are lower in dark rooms.</p>
+        </div>
+        <div class="card">
+          <h3>4K UHD vs Full HD vs 8K</h3>
+          <p>4K (3840×2160) is the modern standard for 43" and larger screens. Full HD is acceptable for 32" bedrooms. 8K is still expensive with limited native content.</p>
+        </div>
+        <div class="card">
+          <h3>Refresh Rate (60Hz / 120Hz / 144Hz)</h3>
+          <p>60Hz handles dramas and YouTube fine. 120Hz or 144Hz makes fast-moving football, cricket, and PS5/Xbox games noticeably smoother and sharper.</p>
+        </div>
+        <div class="card">
+          <h3>HDR10, Dolby Vision &amp; Atmos</h3>
+          <p>Dolby Vision and HDR10+ optimize brightness and color scene-by-scene. Dolby Atmos creates virtual surround sound for a more cinematic experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       SORTABLE PRICE TABLE
+  ========================= -->
+  <section id="price-table" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Price Overview</span>
+        <h2>Complete TV Brand Quality &amp; Price Table (BDT)</h2>
+        <p>Click column headers to sort by brand name, rating, or starting price. Prices vary by screen size (32"–75"), model year, and official vs unofficial warranty.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="name">Brand</th>
+              <th>Origin</th>
+              <th class="sortable" data-sort="rating">Rating</th>
+              <th>Quality Tier</th>
+              <th>Display Tech</th>
+              <th class="sortable" data-sort="minPrice">Approx. Price Range (BDT)</th>
+            </tr>
+          </thead>
+          <tbody id="priceTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       FAQ
+  ========================= -->
+  <section id="faq" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Common Questions</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Quick, practical answers to help you avoid common mistakes when buying a television.</p>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </div>
+  </section>
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+  <footer>
+    <div class="container">
+      <div class="footer-links">
+        <a href="#importance">Importance of TV</a>
+        <a href="#brands">All Brands</a>
+        <a href="#compare">Compare</a>
+        <a href="#finder">TV Finder</a>
+        <a href="#tech">Features Guide</a>
+        <a href="#price-table">Price Table</a>
+      </div>
+      <p>&copy; 2027 GlobalTV Guide. All BDT prices are approximate estimates and vary by retailer, model year, screen size, and warranty type.</p>
+    </div>
+  </footer>
+
+  <!-- =========================
+       DETAIL MODAL
+  ========================= -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-top">
+        <div>
+          <h2 id="modalTitle" style="font-size: 1.5rem;"></h2>
+          <p id="modalOrigin" style="color: var(--text-muted); font-size: 0.88rem;"></p>
+        </div>
+        <button class="close-btn" id="closeModal">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================= -->
+  <script>
+    /* =========================
+       BRAND DATASET (18 BRANDS)
+    ========================= */
+    const tvBrands = [
+      {
+        id: "sony",
+        name: "Sony",
+        origin: "Japan",
+        tier: "flagship",
+        tierLabel: "Flagship",
+        rating: 9.6,
+        picture: 9.8,
+        gaming: 9.3,
+        audio: 9.2,
+        minPrice: 38000,
+        priceText: "৳38,000 – ৳4,50,000+",
+        tech: "QD-OLED, Mini-LED, Bravia XR",
+        os: "Google TV",
+        warranty: "1–2 Years Official (model dependent)",
+        verdict: "Best overall image processing, natural color accuracy, and upscaling.",
+        pros: ["Industry-leading upscaling & motion", "Natural cinematic colors", "Great build durability"],
+        cons: ["Higher price than rivals", "Only 2 HDMI 2.1 ports on some models"]
+      },
+      {
+        id: "lg",
+        name: "LG",
+        origin: "South Korea",
+        tier: "flagship",
+        tierLabel: "Flagship",
+        rating: 9.5,
+        picture: 9.6,
+        gaming: 9.8,
+        audio: 8.6,
+        minPrice: 32000,
+        priceText: "৳32,000 – ৳4,20,000+",
+        tech: "WOLED, QNED Mini-LED, Alpha AI",
+        os: "webOS",
+        warranty: "1–2 Years Official",
+        verdict: "King of OLED televisions and the top choice for PS5/Xbox gamers.",
+        pros: ["Perfect blacks & contrast on OLED", "4× HDMI 2.1 ports for gaming", "Smooth Magic Remote"],
+        cons: ["Entry-level LED models are average", "OLED less bright in direct sunlight"]
+      },
+      {
+        id: "samsung",
+        name: "Samsung",
+        origin: "South Korea",
+        tier: "flagship",
+        tierLabel: "Flagship",
+        rating: 9.4,
+        picture: 9.5,
+        gaming: 9.5,
+        audio: 8.8,
+        minPrice: 30000,
+        priceText: "৳30,000 – ৳5,00,000+",
+        tech: "Neo QLED, QD-OLED, Crystal UHD",
+        os: "Tizen OS",
+        warranty: "1–2 Years Official",
+        verdict: "Brightest flagship displays with sleek design and strong global service.",
+        pros: ["Excellent brightness for sunny rooms", "Vibrant QLED & QD-OLED panels", "Wide service network"],
+        cons: ["No Dolby Vision HDR support", "Ad clutter on some menus"]
+      },
+      {
+        id: "panasonic",
+        name: "Panasonic",
+        origin: "Japan",
+        tier: "flagship",
+        tierLabel: "Flagship",
+        rating: 9.1,
+        picture: 9.4,
+        gaming: 8.8,
+        audio: 9.1,
+        minPrice: 45000,
+        priceText: "৳45,000 – ৳2,80,000+",
+        tech: "OLED, Mini-LED, HCX Pro AI",
+        os: "Fire TV / Google TV",
+        warranty: "1–2 Years Official",
+        verdict: "Hollywood-tuned color accuracy with rich, balanced built-in speakers.",
+        pros: ["Reference-grade movie accuracy", "Solid Japanese engineering", "Strong audio on high-end series"],
+        cons: ["Harder to find in some cities", "Smaller budget lineup"]
+      },
+      {
+        id: "philips",
+        name: "Philips",
+        origin: "Netherlands",
+        tier: "midrange",
+        tierLabel: "Mid-Range",
+        rating: 8.6,
+        picture: 8.7,
+        gaming: 8.4,
+        audio: 8.5,
+        minPrice: 28000,
+        priceText: "৳28,000 – ৳1,90,000+",
+        tech: "OLED, QLED, Ambilight LED",
+        os: "Google TV",
+        warranty: "1 Year Official / Seller",
+        verdict: "Unique Ambilight rear LED glow makes movies feel larger and more immersive.",
+        pros: ["Signature Ambilight feature", "Sharp P5 picture processing", "Clean Google TV interface"],
+        cons: ["Fewer local service centers", "Limited high-end inventory"]
+      },
+      {
+        id: "tcl",
+        name: "TCL",
+        origin: "China",
+        tier: "midrange",
+        tierLabel: "Mid-Range",
+        rating: 8.5,
+        picture: 8.6,
+        gaming: 8.7,
+        audio: 7.9,
+        minPrice: 22000,
+        priceText: "৳22,000 – ৳1,80,000+",
+        tech: "QD-Mini LED, QLED, 4K LED",
+        os: "Google TV",
+        warranty: "1–2 Years Official",
+        verdict: "Best value-for-money Mini-LED and QLED TVs on the global market.",
+        pros: ["Unbeatable brightness per taka", "120Hz/144Hz gaming features", "Supports Dolby Vision & HDR10+"],
+        cons: ["Viewing angles narrow on budget VA panels", "Average upscaling on low-res cable"]
+      },
+      {
+        id: "hisense",
+        name: "Hisense",
+        origin: "China",
+        tier: "midrange",
+        tierLabel: "Mid-Range",
+        rating: 8.4,
+        picture: 8.5,
+        gaming: 8.5,
+        audio: 7.8,
+        minPrice: 20000,
+        priceText: "৳20,000 – ৳1,60,000+",
+        tech: "ULED Mini-LED, QLED, 4K LED",
+        os: "Google TV / VIDAA",
+        warranty: "1–2 Years Official",
+        verdict: "Strong competitor to TCL with impressive contrast and HDR support.",
+        pros: ["High peak brightness", "Affordable large-screen options", "Full HDR format support"],
+        cons: ["Quality control varies on cheapest models", "Motion handling behind Sony"]
+      },
+      {
+        id: "xiaomi",
+        name: "Xiaomi",
+        origin: "China",
+        tier: "midrange",
+        tierLabel: "Mid-Range",
+        rating: 8.0,
+        picture: 7.8,
+        gaming: 7.2,
+        audio: 7.5,
+        minPrice: 22000,
+        priceText: "৳22,000 – ৳95,000+",
+        tech: "QLED, 4K LED, HD/FHD LED",
+        os: "Google TV / Android TV",
+        warranty: "1 Year Official / Seller",
+        verdict: "Popular, sleek smart TVs with smooth software at a friendly price.",
+        pros: ["Thin metallic bezels", "Easy app ecosystem", "Good value in 43\"–55\" range"],
+        cons: ["Modest HDR brightness", "Built-in speakers lack deep bass"]
+      },
+      {
+        id: "sharp",
+        name: "Sharp",
+        origin: "Japan",
+        tier: "midrange",
+        tierLabel: "Mid-Range",
+        rating: 7.9,
+        picture: 7.9,
+        gaming: 7.0,
+        audio: 7.8,
+        minPrice: 26000,
+        priceText: "৳26,000 – ৳1,20,000+",
+        tech: "AQUOS 4K LED, QLED",
+        os: "Google TV / Android TV",
+        warranty: "1–2 Years Official",
+        verdict: "Reliable everyday family TVs with durable panels and clear voices.",
+        pros: ["Long-lasting panel quality", "Clear dialogue sound", "Clean classic design"],
+        cons: ["Behind Samsung/LG in gaming specs", "Older software on some budget models"]
+      },
+      {
+        id: "vizio",
+        name: "Vizio",
+        origin: "USA",
+        tier: "midrange",
+        tierLabel: "Mid-Range",
+        rating: 7.8,
+        picture: 8.0,
+        gaming: 7.8,
+        audio: 7.3,
+        minPrice: 24000,
+        priceText: "৳24,000 – ৳1,10,000+",
+        tech: "Quantum QLED, 4K LED",
+        os: "SmartCast",
+        warranty: "Limited Import Only",
+        verdict: "Good North American budget TVs, though rare outside the US.",
+        pros: ["Solid contrast for the money", "Simple wall-mount design"],
+        cons: ["No official service in Bangladesh", "SmartCast has fewer apps than Google TV"]
+      },
+      {
+        id: "toshiba",
+        name: "Toshiba",
+        origin: "Japan / China",
+        tier: "midrange",
+        tierLabel: "Mid-Range",
+        rating: 7.7,
+        picture: 7.7,
+        gaming: 7.1,
+        audio: 7.6,
+        minPrice: 22000,
+        priceText: "৳22,000 – ৳95,000+",
+        tech: "REGZA 4K LED, QLED",
+        os: "VIDAA / Google TV",
+        warranty: "1 Year Official / Seller",
+        verdict: "Decent mid-tier performer with good color balance for casual viewing.",
+        pros: ["Clean REGZA image tuning", "Affordable 43\"–55\" options"],
+        cons: ["Lower brightness than TCL/Hisense", "Not ideal for serious HDR gaming"]
+      },
+      {
+        id: "haier",
+        name: "Haier",
+        origin: "China",
+        tier: "budget",
+        tierLabel: "Budget",
+        rating: 7.6,
+        picture: 7.4,
+        gaming: 6.9,
+        audio: 7.3,
+        minPrice: 18000,
+        priceText: "৳18,000 – ৳85,000+",
+        tech: "4K QLED, Google TV LED",
+        os: "Google TV",
+        warranty: "1–2 Years Official",
+        verdict: "Practical budget smart TV with decent showroom presence and pricing.",
+        pros: ["Affordable Google TV models", "Clean modern bezels"],
+        cons: ["Modest contrast in dark rooms", "Basic motion smoothing"]
+      },
+      {
+        id: "skyworth",
+        name: "Skyworth",
+        origin: "China",
+        tier: "budget",
+        tierLabel: "Budget",
+        rating: 7.5,
+        picture: 7.3,
+        gaming: 6.8,
+        audio: 7.2,
+        minPrice: 17000,
+        priceText: "৳17,000 – ৳88,000+",
+        tech: "4K LED, QLED, OLED (select)",
+        os: "Google TV",
+        warranty: "1 Year Official",
+        verdict: "Solid budget choice focused on affordable Google TV hardware.",
+        pros: ["Very affordable 4K sizes", "Eye-care low blue light modes"],
+        cons: ["Average HDR performance", "Plasticky build on low-end series"]
+      },
+      {
+        id: "walton",
+        name: "Walton",
+        origin: "Bangladesh",
+        tier: "budget",
+        tierLabel: "Budget",
+        rating: 7.5,
+        picture: 7.3,
+        gaming: 6.5,
+        audio: 7.2,
+        minPrice: 14000,
+        priceText: "৳14,000 – ৳95,000+",
+        tech: "4K QLED, webOS Smart, LED",
+        os: "Android TV / webOS",
+        warranty: "Strong Local Warranty",
+        verdict: "Best local warranty and service accessibility in Bangladesh for the price.",
+        pros: ["Easy local warranty claims", "Wide showroom network", "Competitive local pricing"],
+        cons: ["Lower HDR peak brightness", "Modest upscaling vs Sony/LG"]
+      },
+      {
+        id: "singer",
+        name: "Singer",
+        origin: "Bangladesh / Global",
+        tier: "budget",
+        tierLabel: "Budget",
+        rating: 7.2,
+        picture: 7.0,
+        gaming: 6.2,
+        audio: 7.0,
+        minPrice: 15000,
+        priceText: "৳15,000 – ৳75,000+",
+        tech: "HD, Full HD, 4K LED",
+        os: "Android TV / Google TV",
+        warranty: "Official Local Warranty",
+        verdict: "Trusted retail brand for everyday family viewing on a modest budget.",
+        pros: ["Easy EMI & showroom support", "Reliable basic HD/FHD sets"],
+        cons: ["Higher price than some budget rivals", "No flagship OLED/Mini-LED"]
+      },
+      {
+        id: "minister",
+        name: "Minister",
+        origin: "Bangladesh",
+        tier: "budget",
+        tierLabel: "Budget",
+        rating: 7.0,
+        picture: 6.8,
+        gaming: 6.0,
+        audio: 6.8,
+        minPrice: 12500,
+        priceText: "৳12,500 – ৳65,000+",
+        tech: "HD, Full HD & Entry 4K LED",
+        os: "Android TV",
+        warranty: "Local Warranty",
+        verdict: "Entry-level budget television suitable for news, cable, and YouTube.",
+        pros: ["Low upfront cost", "Nationwide availability"],
+        cons: ["Basic picture processing", "Average speaker clarity"]
+      },
+      {
+        id: "vision",
+        name: "Vision / Marcel",
+        origin: "Bangladesh",
+        tier: "budget",
+        tierLabel: "Budget",
+        rating: 6.9,
+        picture: 6.7,
+        gaming: 5.9,
+        audio: 6.7,
+        minPrice: 12000,
+        priceText: "৳12,000 – ৳60,000+",
+        tech: "HD, Full HD & Basic 4K LED",
+        os: "Android TV",
+        warranty: "Local Warranty",
+        verdict: "Good for secondary bedrooms, shops, or tight household budgets.",
+        pros: ["Very affordable entry price", "Easy spare parts locally"],
+        cons: ["Weak dark-room contrast", "Slower smart menus on cheap units"]
+      },
+      {
+        id: "clone",
+        name: "Non-Brand / Clone TVs",
+        origin: "Unverified",
+        tier: "avoid",
+        tierLabel: "Avoid",
+        rating: 4.5,
+        picture: 4.8,
+        gaming: 4.0,
+        audio: 4.5,
+        minPrice: 8000,
+        priceText: "৳8,000 – ৳22,000",
+        tech: "Low-grade LCD / LED Panels",
+        os: "Modified Old Android",
+        warranty: "No Reliable Warranty",
+        verdict: "Poor durability, fake 4K/RAM labels, and high risk of early panel failure.",
+        pros: ["Cheapest initial sticker price"],
+        cons: ["High failure rate", "Fake specs & slow software", "No real after-sales support"]
+      }
+    ];
+
+    const faqs = [
+      {
+        q: "Which TV brand is the best in the world overall?",
+        a: "Sony, LG, and Samsung lead the world overall. Sony has the best image processing and upscaling, LG dominates OLED and gaming, and Samsung offers the brightest Neo QLED and QD-OLED displays."
+      },
+      {
+        q: "Which TV brand gives the best value for money in Bangladesh?",
+        a: "For mid-range value, TCL and Hisense give the strongest brightness and features per taka. For budget buyers who prioritize easy local warranty, Walton is one of the safest choices."
+      },
+      {
+        q: "Should I buy OLED or QLED / Mini-LED?",
+        a: "Buy OLED if you mostly watch movies in a dim or dark room and want perfect blacks. Buy QLED or Mini-LED if your living room has bright sunlight during the day or you want lower cost."
+      },
+      {
+        q: "Are ultra-cheap non-brand / clone Smart TVs worth buying?",
+        a: "Generally no. Many advertise fake 4K panels or inflated RAM specs, suffer from dead pixels or motherboard failures within a year, and lack reliable official warranties."
+      },
+      {
+        q: "Is 120Hz really necessary for normal TV watching?",
+        a: "No. If you only watch news, YouTube, dramas, and standard movies, a good 60Hz TV is completely fine. Choose 120Hz if you play PS5/Xbox games or watch a lot of fast-moving sports."
+      }
+    ];
+
+    /* =========================
+       STATE
+    ========================= */
+    let currentFilter = "all";
+    let showFavsOnly = false;
+    let savedIds = JSON.parse(localStorage.getItem("gtv_favs") || "[]");
+    let tableSort = { key: "rating", dir: "desc" };
+
+    /* =========================
+       DOM REFS
+    ========================= */
+    const brandsGrid = document.getElementById("brandsGrid");
+    const brandSearch = document.getElementById("brandSearch");
+    const brandSort = document.getElementById("brandSort");
+    const filterGroup = document.getElementById("filterGroup");
+    const favCount = document.getElementById("favCount");
+    const favoritesBtn = document.getElementById("favoritesBtn");
+    const themeToggle = document.getElementById("themeToggle");
+    const priceTableBody = document.getElementById("priceTableBody");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalOrigin = document.getElementById("modalOrigin");
+    const modalBody = document.getElementById("modalBody");
+    const closeModal = document.getElementById("closeModal");
+    const cmp1 = document.getElementById("cmp1");
+    const cmp2 = document.getElementById("cmp2");
+    const cmp3 = document.getElementById("cmp3");
+    const compareTable = document.getElementById("compareTable");
+
+    /* =========================
+       HELPERS
+    ========================= */
+    function badgeClass(tier) {
+      return {
+        flagship: "badge-flagship",
+        midrange: "badge-midrange",
+        budget: "badge-budget",
+        avoid: "badge-avoid"
+      }[tier] || "badge-budget";
+    }
+
+    function updateFavCount() {
+      favCount.textContent = savedIds.length;
+    }
+
+    function toggleFav(id) {
+      if (savedIds.includes(id)) {
+        savedIds = savedIds.filter(x => x !== id);
+      } else {
+        savedIds.push(id);
+      }
+      localStorage.setItem("gtv_favs", JSON.stringify(savedIds));
+      updateFavCount();
+      renderBrands();
+    }
+
+    /* =========================
+       RENDER BRANDS
+    ========================= */
+    function renderBrands() {
+      const q = brandSearch.value.trim().toLowerCase();
+      let list = tvBrands.filter(b => {
+        const matchTier = currentFilter === "all" || b.tier === currentFilter;
+        const matchFav = !showFavsOnly || savedIds.includes(b.id);
+        const matchQ =
+          b.name.toLowerCase().includes(q) ||
+          b.origin.toLowerCase().includes(q) ||
+          b.tech.toLowerCase().includes(q) ||
+          b.os.toLowerCase().includes(q);
+        return matchTier && matchFav && matchQ;
+      });
+
+      const sortVal = brandSort.value;
+      list.sort((a, b) => {
+        if (sortVal === "rating-desc") return b.rating - a.rating;
+        if (sortVal === "rating-asc") return a.rating - b.rating;
+        if (sortVal === "price-asc") return a.minPrice - b.minPrice;
+        if (sortVal === "price-desc") return b.minPrice - a.minPrice;
+        return a.name.localeCompare(b.name);
+      });
+
+      if (!list.length) {
+        brandsGrid.innerHTML = `<p style="grid-column: 1 / -1; text-align:center; color: var(--text-muted); padding: 2rem 0;">No TV brands matched your current filter or search.</p>`;
+        return;
+      }
+
+      brandsGrid.innerHTML = list.map(b => {
+        const isSaved = savedIds.includes(b.id);
+        return `
+          <article class="brand-card">
+            <div>
+              <div class="brand-head">
+                <div>
+                  <div class="brand-title">${b.name}</div>
+                  <div class="brand-sub">Origin: ${b.origin}</div>
+                </div>
+                <span class="badge ${badgeClass(b.tier)}">${b.tierLabel}</span>
+              </div>
+
+              <div class="price-strip">
+                <small>Approx. BDT</small>
+                <strong>${b.priceText}</strong>
+              </div>
+
+              <div class="score-line">
+                <span>Overall Quality</span>
+                <strong>${b.rating.toFixed(1)} / 10</strong>
+              </div>
+              <div class="bar-bg">
+                <div class="bar-fill" style="width:${b.rating * 10}%"></div>
+              </div>
+
+              <ul class="meta-list">
+                <li><strong>Display:</strong> ${b.tech}</li>
+                <li><strong>Smart OS:</strong> ${b.os}</li>
+                <li><strong>Verdict:</strong> ${b.verdict}</li>
+              </ul>
+            </div>
+
+            <div class="brand-footer">
+              <button class="btn-sm" onclick="openModal('${b.id}')">Full Details</button>
+              <button class="btn-sm ${isSaved ? "saved" : ""}" onclick="toggleFav('${b.id}')">
+                ${isSaved ? "Saved ✓" : "Save"}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* =========================
+       MODAL
+    ========================= */
+    window.openModal = function(id) {
+      const b = tvBrands.find(x => x.id === id);
+      if (!b) return;
+      modalTitle.textContent = b.name;
+      modalOrigin.textContent = `${b.origin} • ${b.tierLabel} • ${b.priceText}`;
+      modalBody.innerHTML = `
+        <div class="price-strip" style="margin-bottom: 1.2rem;">
+          <small>Overall Score</small>
+          <strong>${b.rating.toFixed(1)} / 10</strong>
+        </div>
+
+        <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:0.75rem; margin-bottom:1.25rem; text-align:center;">
+          <div style="background:var(--bg); border:1px solid var(--border); padding:0.75rem; border-radius:10px;">
+            <div style="color:var(--accent); font-weight:800; font-size:1.15rem;">${b.picture}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">Picture</div>
+          </div>
+          <div style="background:var(--bg); border:1px solid var(--border); padding:0.75rem; border-radius:10px;">
+            <div style="color:var(--accent); font-weight:800; font-size:1.15rem;">${b.gaming}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">Gaming</div>
+          </div>
+          <div style="background:var(--bg); border:1px solid var(--border); padding:0.75rem; border-radius:10px;">
+            <div style="color:var(--accent); font-weight:800; font-size:1.15rem;">${b.audio}</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);">Audio</div>
+          </div>
+        </div>
+
+        <ul class="meta-list" style="margin-bottom:1.1rem;">
+          <li><strong>Display Technology:</strong> ${b.tech}</li>
+          <li><strong>Smart TV OS:</strong> ${b.os}</li>
+          <li><strong>Warranty Info:</strong> ${b.warranty}</li>
+          <li><strong>Verdict:</strong> ${b.verdict}</li>
+        </ul>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; padding-top:1rem; border-top:1px solid var(--border); font-size:0.88rem;">
+          <div>
+            <strong style="color:var(--good);">Pros</strong>
+            <ul style="margin:0.4rem 0 0 1.1rem; color:var(--text-muted);">
+              ${b.pros.map(p => `<li>${p}</li>`).join("")}
+            </ul>
+          </div>
+          <div>
+            <strong style="color:var(--bad);">Cons</strong>
+            <ul style="margin:0.4rem 0 0 1.1rem; color:var(--text-muted);">
+              ${b.cons.map(c => `<li>${c}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+      `;
+      modalBackdrop.classList.add("open");
+    };
+
+    closeModal.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", e => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    /* =========================
+       COMPARE TOOL
+    ========================= */
+    function initCompare() {
+      const opts = tvBrands.map(b => `<option value="${b.id}">${b.name} (${b.tierLabel})</option>`).join("");
+      cmp1.innerHTML = opts;
+      cmp2.innerHTML = opts;
+      cmp3.innerHTML = opts;
+      cmp1.value = "sony";
+      cmp2.value = "lg";
+      cmp3.value = "tcl";
+      [cmp1, cmp2, cmp3].forEach(el => el.addEventListener("change", renderCompare));
+      renderCompare();
+    }
+
+    function renderCompare() {
+      const selected = [cmp1.value, cmp2.value, cmp3.value].map(id => tvBrands.find(b => b.id === id));
+      compareTable.innerHTML = `
+        <thead>
+          <tr>
+            <th>Specification</th>
+            ${selected.map(b => `<th>${b.name}</th>`).join("")}
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Origin</strong></td>${selected.map(b => `<td>${b.origin}</td>`).join("")}</tr>
+          <tr><td><strong>Quality Tier</strong></td>${selected.map(b => `<td><span class="badge ${badgeClass(b.tier)}">${b.tierLabel}</span></td>`).join("")}</tr>
+          <tr><td><strong>Overall Rating</strong></td>${selected.map(b => `<td><strong>${b.rating}/10</strong></td>`).join("")}</tr>
+          <tr><td><strong>Picture / Gaming / Audio</strong></td>${selected.map(b => `<td>${b.picture} / ${b.gaming} / ${b.audio}</td>`).join("")}</tr>
+          <tr><td><strong>Price Range (BDT)</strong></td>${selected.map(b => `<td style="color:var(--accent); font-weight:700;">${b.priceText}</td>`).join("")}</tr>
+          <tr><td><strong>Display Tech</strong></td>${selected.map(b => `<td>${b.tech}</td>`).join("")}</tr>
+          <tr><td><strong>Smart OS</strong></td>${selected.map(b => `<td>${b.os}</td>`).join("")}</tr>
+          <tr><td><strong>Warranty</strong></td>${selected.map(b => `<td>${b.warranty}</td>`).join("")}</tr>
+        </tbody>
+      `;
+    }
+
+    /* =========================
+       PRICE TABLE
+    ========================= */
+    function renderPriceTable() {
+      const sorted = [...tvBrands].sort((a, b) => {
+        const dir = tableSort.dir === "asc" ? 1 : -1;
+        if (tableSort.key === "name") return a.name.localeCompare(b.name) * dir;
+        return (a[tableSort.key] - b[tableSort.key]) * dir;
+      });
+
+      priceTableBody.innerHTML = sorted.map(b => `
+        <tr>
+          <td><strong>${b.name}</strong></td>
+          <td>${b.origin}</td>
+          <td>${b.rating.toFixed(1)} / 10</td>
+          <td><span class="badge ${badgeClass(b.tier)}">${b.tierLabel}</span></td>
+          <td>${b.tech}</td>
+          <td style="color:var(--accent); font-weight:600;">${b.priceText}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.querySelectorAll(".sortable").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (tableSort.key === key) {
+          tableSort.dir = tableSort.dir === "asc" ? "desc" : "asc";
+        } else {
+          tableSort.key = key;
+          tableSort.dir = key === "name" ? "asc" : "desc";
+        }
+        renderPriceTable();
+      });
+    });
+
+    /* =========================
+       FINDER & CALCULATOR
+    ========================= */
+    document.getElementById("runFinderBtn").addEventListener("click", () => {
+      const budget = Number(document.getElementById("quizBudget").value);
+      const use = document.getElementById("quizUse").value;
+
+      const candidates = tvBrands
+        .filter(b => b.tier !== "avoid" && b.minPrice <= budget)
+        .sort((a, b) => {
+          if (use === "gaming") return b.gaming - a.gaming;
+          if (use === "movies") return b.picture - a.picture;
+          return b.rating - a.rating;
+        })
+        .slice(0, 3);
+
+      document.getElementById("finderResult").innerHTML = candidates.length
+        ? `<strong>Top Matches for Your Budget:</strong><br>` +
+          candidates.map(c => `• <strong>${c.name}</strong> (${c.priceText}) — ${c.verdict}`).join("<br>")
+        : "Try raising your budget slightly to unlock reliable branded TVs with warranty.";
+    });
+
+    document.getElementById("calcSizeBtn").addEventListener("click", () => {
+      const feet = Number(document.getElementById("sitDist").value) || 8;
+      const res = document.getElementById("sitRes").value;
+      const inches = feet * 12;
+      const ideal = res === "4k" ? Math.round(inches / 1.5) : Math.round(inches / 2.2);
+      const sizes = [32, 40, 43, 50, 55, 65, 75, 85];
+      const closest = sizes.reduce((prev, curr) => Math.abs(curr - ideal) < Math.abs(prev - ideal) ? curr : prev);
+      document.getElementById("sizeResult").innerHTML =
+        `At <strong>${feet} ft</strong> with <strong>${res.toUpperCase()}</strong>, the recommended screen size is approximately <strong>${closest}"</strong>.`;
+    });
+
+    /* =========================
+       FAQ
+    ========================= */
+    const faqList = document.getElementById("faqList");
+    faqList.innerHTML = faqs.map(f => `
+      <div class="faq-item">
+        <button class="faq-q">${f.q} <span>+</span></button>
+        <div class="faq-a">${f.a}</div>
+      </div>
+    `).join("");
+
+    faqList.querySelectorAll(".faq-q").forEach(btn => {
+      btn.addEventListener("click", () => {
+        btn.parentElement.classList.toggle("open");
+      });
+    });
+
+    /* =========================
+       EVENTS & THEME
+    ========================= */
+    filterGroup.addEventListener("click", e => {
+      const btn = e.target.closest(".pill");
+      if (!btn) return;
+      filterGroup.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      showFavsOnly = false;
+      favoritesBtn.classList.remove("saved");
+      renderBrands();
+    });
+
+    favoritesBtn.addEventListener("click", () => {
+      showFavsOnly = !showFavsOnly;
+      favoritesBtn.style.borderColor = showFavsOnly ? "var(--accent)" : "var(--border)";
+      renderBrands();
+    });
+
+    brandSearch.addEventListener("input", renderBrands);
+    brandSort.addEventListener("change", renderBrands);
+
+    themeToggle.addEventListener("click", () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      html.setAttribute("data-theme", isDark ? "light" : "dark");
+      themeToggle.textContent = isDark ? "Dark Mode" : "Light Mode";
+    });
+
+    /* INIT */
+    updateFavCount();
+    renderBrands();
+    initCompare();
+    renderPriceTable();
+  </script>
+</body>
+</html>
